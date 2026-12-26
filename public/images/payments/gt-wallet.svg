@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 40">
+  <defs>
+    <linearGradient id="gtw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="132" height="40" rx="8" fill="#06281e" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="8" y="7" width="26" height="26" rx="7" fill="url(#gtw)"/>
+  <path d="M23.5 11.5L15.5 21H20.5L18.5 28.5L26.5 19H21.5L23.5 11.5Z" fill="#042f2e" stroke="#ecfdf5" stroke-width="1" stroke-linejoin="round"/>
+  <text x="41" y="25.5" fill="#ecfdf5" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.2">GT Wallet</text>
+</svg>

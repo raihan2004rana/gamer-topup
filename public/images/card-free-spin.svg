@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="48%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#030a08"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="260" r="185" fill="#10b981" fill-opacity="0.2" filter="url(#glow)"/>
+  <!-- Spin Wheel -->
+  <g transform="translate(300,260)" filter="url(#glow)">
+    <circle r="158" fill="#0a1612" stroke="#34d399" stroke-width="10"/>
+    <path d="M0,0 L0,-145 A145,145 0 0,1 125,-72 Z" fill="#10b981"/>
+    <path d="M0,0 L125,-72 A145,145 0 0,1 125,72 Z" fill="#f59e0b"/>
+    <path d="M0,0 L125,72 A145,145 0 0,1 0,145 Z" fill="#8b5cf6"/>
+    <path d="M0,0 L0,145 A145,145 0 0,1 -125,72 Z" fill="#ec4899"/>
+    <path d="M0,0 L-125,72 A145,145 0 0,1 -125,-72 Z" fill="#06b6d4"/>
+    <path d="M0,0 L-125,-72 A145,145 0 0,1 0,-145 Z" fill="#f97316"/>
+    <circle r="38" fill="#04110d" stroke="#fef08a" stroke-width="5"/>
+    <text y="8" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="22">SPIN</text>
+    <!-- Top Pointer -->
+    <polygon points="0,-130 -20,-172 20,-172" fill="#fef08a" stroke="#04110d" stroke-width="3"/>
+  </g>
+  <polygon points="0,450 600,420 600,600 0,600" fill="#040b09" opacity="0.93"/>
+  <rect x="165" y="478" width="270" height="62" rx="31" fill="#10b981" filter="url(#glow)"/>
+  <text x="300" y="519" text-anchor="middle" fill="#042f2e" font-family="system-ui, sans-serif" font-weight="900" font-size="30">স্পিন করুন</text>
+</svg>

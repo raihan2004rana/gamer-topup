@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="48%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#040c09"/>
+    </radialGradient>
+    <linearGradient id="crate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="245" r="165" fill="#10b981" fill-opacity="0.22" filter="url(#glow)"/>
+  <!-- Level Up Arrow + Diamond Chest -->
+  <g transform="translate(300,250)" filter="url(#glow)">
+    <polygon points="0,-138 68,-58 28,-58 28,22 -28,22 -28,-58 -68,-58" fill="#34d399" stroke="#ecfdf5" stroke-width="4"/>
+    <rect x="-110" y="18" width="220" height="108" rx="18" fill="url(#crate)" stroke="#fbbf24" stroke-width="5"/>
+    <polygon points="-50,18 -20,-24 10,18" fill="#67e8f9"/>
+    <polygon points="-5,18 25,-30 55,18" fill="#a7f3d0"/>
+    <polygon points="35,18 65,-20 95,18" fill="#38bdf8"/>
+    <text x="0" y="88" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-weight="900" font-size="40">LVL UP</text>
+  </g>
+  <polygon points="0,420 600,375 600,600 0,600" fill="#040b09" opacity="0.93"/>
+  <text x="300" y="492" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-weight="900" font-size="46">লেভেল</text>
+  <text x="300" y="548" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="46">আপ পাস</text>
+</svg>

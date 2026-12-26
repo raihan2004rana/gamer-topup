@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#4c0519"/>
+      <stop offset="45%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#050809"/>
+    </radialGradient>
+    <linearGradient id="shard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="55%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="250" r="185" fill="#f43f5e" fill-opacity="0.18" filter="url(#glow)"/>
+  <polygon points="300,65 490,260 300,430 110,260" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Angular FPS V-Shards -->
+  <g transform="translate(300,265)" filter="url(#glow)">
+    <polygon points="-145,-90 -65,-90 45,65 -10,120" fill="url(#shard)"/>
+    <polygon points="145,-90 65,-90 25,-30 70,25" fill="url(#shard)"/>
+    <polygon points="-145,-90 -90,-90 -5,25 -55,60" fill="#ffe4e6" opacity="0.28"/>
+    <polygon points="65,-90 145,-90 115,-40" fill="#6ee7b7" opacity="0.5"/>
+    <rect x="-18" y="-125" width="36" height="36" transform="rotate(45 0 -107)" fill="url(#accent)"/>
+  </g>
+  <text x="300" y="505" text-anchor="middle" fill="#fda4af" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="4">INSTANT PIN / ID</text>
+  <text x="300" y="544" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="38" letter-spacing="1">VALORANT VP</text>
+</svg>

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Lato", "Noto Serif Bengali", "Inter", system-ui, sans-serif;
+  --font-display: "Lato", "Bree Serif", "Noto Serif Bengali", sans-serif;
+  --font-serif-title: "Bree Serif", "Noto Serif Bengali", serif;
+  --color-canvas: #f5f7fb;
+  --color-cream: #faf5f0;
+  --color-surface: #ffffff;
+  --color-brand: #0000ff;
+  --color-brand-dark: #0000d9;
+  --color-navy: #071c35;
+}
+
+:root {
+  color-scheme: light;
+  --bg-color: #f5f7fb;
+  --cream-bg: #faf5f0;
+  --primary-color: #0000ff;
+  --primary-color-dark: #0000d9;
+  --card-border: #b2becd;
+  --heading-navy: #071c35;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-color);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: #1f2937;
+  font-family: "Lato", "Noto Serif Bengali", "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.font-bree {
+  font-family: "Bree Serif", "Noto Serif Bengali", serif;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 255, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 0, 255, 0);
+  }
+}
+
+.glowing-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.glass-card {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #1e293b;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.25);
+}
+
+.brand-glow {
+  box-shadow: 0 4px 12px rgba(0, 0, 255, 0.25);
+}
+
+.emerald-glow {
+  box-shadow: 0 4px 12px rgba(0, 0, 255, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0000ff;
+}
+
+.safe-area-bottom {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

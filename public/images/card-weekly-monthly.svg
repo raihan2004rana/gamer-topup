@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#040c09"/>
+    </radialGradient>
+    <linearGradient id="purpleCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="goldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="245" r="165" fill="#04110d" stroke="#10b981" stroke-width="10" filter="url(#glow)"/>
+  <g transform="translate(245,220) rotate(-14)">
+    <rect x="-95" y="-58" width="190" height="116" rx="16" fill="url(#purpleCard)" stroke="#e9d5ff" stroke-width="4"/>
+    <text x="-48" y="16" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="52">W</text>
+    <polygon points="36,-24 68,0 36,24 4,0" fill="#67e8f9"/>
+  </g>
+  <g transform="translate(345,282) rotate(10)">
+    <rect x="-95" y="-58" width="190" height="116" rx="16" fill="url(#goldCard)" stroke="#fef9c3" stroke-width="4"/>
+    <text x="-48" y="16" text-anchor="middle" fill="#451a03" font-family="system-ui, sans-serif" font-weight="900" font-size="52">M</text>
+    <polygon points="38,-24 70,0 38,24 6,0" fill="#ecfdf5"/>
+  </g>
+  <polygon points="0,420 600,375 600,600 0,600" fill="#040b09" opacity="0.93"/>
+  <text x="300" y="492" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="52" font-style="italic">WEEKLY</text>
+  <text x="300" y="548" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-weight="900" font-size="48">মান্থলি</text>
+</svg>

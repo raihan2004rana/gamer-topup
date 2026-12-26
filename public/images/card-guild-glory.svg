@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="48%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#040c09"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="235" r="165" fill="#fbbf24" fill-opacity="0.2" filter="url(#glow)"/>
+  <g transform="translate(300,225)" filter="url(#glow)">
+    <polygon points="0,-130 112,-68 95,52 0,126 -95,52 -112,-68" fill="#06281e" stroke="url(#shield)" stroke-width="10"/>
+    <path d="M-48,10 L-58,-48 L-24,-14 L0,-60 L24,-14 L58,-48 L48,10 Z" fill="url(#shield)"/>
+    <text x="0" y="68" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-weight="900" font-size="38">BOT</text>
+  </g>
+  <polygon points="0,420 600,375 600,600 0,600" fill="#040b09" opacity="0.93"/>
+  <text x="300" y="492" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-weight="900" font-size="48">FF GUILD</text>
+  <text x="300" y="548" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="50">GLORY</text>
+</svg>

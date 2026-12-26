@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String              @id @default(cuid())
+  name          String
+  email         String              @unique
+  phone         String?
+  passwordHash  String
+  role          String              @default("USER") // "USER" | "ADMIN"
+  walletBalance Float               @default(0)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  orders             Order[]
+  depositRequests    DepositRequest[]    @relation("UserDeposits")
+  reviewedDeposits   DepositRequest[]    @relation("ReviewedDeposits")
+  walletTransactions WalletTransaction[]
+}
+
+model Game {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  category        String    @default("TOPUP") // "TOPUP" | "MEMBERSHIP" | "GIFT_CARD"
+  subtitle        String
+  description     String
+  imageUrl        String
+  bannerUrl       String?
+  deliveryTime    String    @default("Instant / 5-15 Mins")
+  requiresZoneId  Boolean   @default(false)
+  uidLabel        String    @default("Player UID")
+  uidPlaceholder  String    @default("Enter your Player UID")
+  zoneLabel       String?   @default("Zone / Server ID")
+  zonePlaceholder String?   @default("Enter Zone ID")
+  instructions    String?
+  badgeText       String?
+  isFeatured      Boolean   @default(false)
+  isActive        Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  packages Package[]
+  orders   Order[]
+}
+
+model Package {
+  id            String   @id @default(cuid())
+  gameId        String
+  name          String
+  description   String?
+  price         Float
+  originalPrice Float?
+  bonusText     String?
+  inStock       Boolean  @default(true)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  game   Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([gameId])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  orderNumber   String   @unique
+  userId        String
+  gameId        String
+  gameTitle     String
+  packageId     String
+  packageName   String
+  playerUid     String
+  zoneId        String?
+  amount        Float
+  paymentMethod String   // "WALLET" | "BKASH" | "NAGAD" | "ROCKET"
+  senderNumber  String?
+  trxId         String?
+  status        String   @default("PENDING") // "PENDING" | "PROCESSING" | "COMPLETED" | "CANCELLED"
+  adminNote     String?
+  refunded      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game    Game    @relation(fields: [gameId], references: [id])
+  package Package @relation(fields: [packageId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@index([trxId])
+}
+
+model DepositRequest {
+  id            String    @id @default(cuid())
+  depositNumber String    @unique
+  userId        String
+  method        String    // "BKASH" | "NAGAD" | "ROCKET"
+  amount        Float
+  senderNumber  String
+  trxId         String
+  status        String    @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+  adminNote     String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user       User  @relation("UserDeposits", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("ReviewedDeposits", fields: [reviewedById], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@index([trxId])
+}
+
+model WalletTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  type         String   // "DEPOSIT" | "ORDER_PAYMENT" | "ORDER_REFUND" | "ADMIN_ADJUSTMENT"
+  amount       Float    // Positive for credit, negative for debit
+  balanceAfter Float
+  description  String
+  referenceId  String?
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model SiteSetting {
+  id                  String   @id @default("default")
+  siteName            String   @default("Gamer Topup")
+  announcementText    String   @default("Gamer Topup-এ স্বাগতম! বিকাশ, নগদ ও রকেটে ২৪/৭ ইনস্ট্যান্ট টপআপ — ১ ক্লিকে অর্ডার করতে এখনই ওয়ালেটে টাকা অ্যাড করুন। যেকোনো সাহায্যের জন্য Support-এ ক্লিক করুন।")
+  announcementEnabled Boolean  @default(true)
+  bkashNumber         String   @default("01711-000001")
+  bkashType           String   @default("Personal (Send Money)")
+  nagadNumber         String   @default("01811-000002")
+  nagadType           String   @default("Personal (Send Money)")
+  rocketNumber        String   @default("01911-000003-8")
+  rocketType          String   @default("Personal (Send Money)")
+  whatsappUrl         String   @default("https://wa.me/8801711000001")
+  telegramUrl         String   @default("https://t.me/gamertopupbd")
+  supportEmail        String   @default("support@gamertopup.com")
+  supportHours        String   @default("9:00 AM - 2:00 AM BST (Daily)")
+  popupEnabled        Boolean  @default(true)
+  popupImageUrl       String   @default("/images/hero-banner-1.jpg")
+  popupMessage        String   @default("ফ্রি ডায়মন্ড ও স্পেশাল অফার পেতে আমাদের টেলিগ্রাম গ্রুপে যুক্ত হয়ে যান!")
+  popupButtonText     String   @default("ক্লিক করুন")
+  popupButtonUrl      String   @default("https://t.me/gamertopupbd")
+  updatedAt           DateTime @updatedAt
+}

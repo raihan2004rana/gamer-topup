@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+  <rect width="120" height="40" rx="8" fill="#ffffff"/>
+  <!-- Iconic bKash geometric origami bird mark -->
+  <g transform="translate(11,7)">
+    <polygon points="10,2 18,12 6,15" fill="#E2136E"/>
+    <polygon points="18,12 24,8 22,19 13,17" fill="#D12053"/>
+    <polygon points="6,15 13,17 9,25" fill="#B6155B"/>
+    <polygon points="18,12 13,17 20,24" fill="#F05A8A"/>
+    <polygon points="10,2 6,15 1,10" fill="#E2136E" opacity="0.85"/>
+    <polygon points="18,12 25,4 24,8" fill="#9E0B47"/>
+  </g>
+  <text x="41" y="26.5" fill="#E2136E" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5">bKash</text>
+</svg>

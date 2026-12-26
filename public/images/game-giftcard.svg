@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="48%" stop-color="#071a15"/>
+      <stop offset="100%" stop-color="#030706"/>
+    </radialGradient>
+    <linearGradient id="cardFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="48%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="cardBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="255" r="190" fill="#10b981" fill-opacity="0.16" filter="url(#glow)"/>
+  <!-- Back Card -->
+  <g transform="translate(310,235) rotate(12)">
+    <rect x="-155" y="-95" width="310" height="190" rx="22" fill="url(#cardBack)" stroke="#34d399" stroke-opacity="0.5" stroke-width="3"/>
+    <rect x="-155" y="-42" width="310" height="32" fill="#020617" opacity="0.7"/>
+  </g>
+  <!-- Front Card -->
+  <g transform="translate(278,278) rotate(-10)" filter="url(#glow)">
+    <rect x="-165" y="-102" width="330" height="204" rx="24" fill="url(#cardFront)" stroke="#a7f3d0" stroke-width="3.5"/>
+    <rect x="-130" y="-62" width="58" height="42" rx="8" fill="#fef08a" opacity="0.92"/>
+    <path d="M-112 -62 V-20 M-92 -62 V-20 M-130 -41 H-72" stroke="#92400e" stroke-width="2" opacity="0.5"/>
+    <polygon points="88,-52 128,-22 88,8" fill="#ecfdf5" opacity="0.95"/>
+    <rect x="-130" y="34" width="180" height="14" rx="7" fill="#a7f3d0" opacity="0.6"/>
+    <rect x="-130" y="60" width="110" height="12" rx="6" fill="#d1fae5" opacity="0.4"/>
+    <text x="128" y="72" text-anchor="end" fill="#ecfdf5" font-family="system-ui, sans-serif" font-weight="900" font-size="24">GT</text>
+  </g>
+  <text x="300" y="505" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="4">DIGITAL CODES</text>
+  <text x="300" y="544" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="38" letter-spacing="1">GIFT CARDS</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#040c09"/>
+    </radialGradient>
+    <linearGradient id="liteCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="245" r="165" fill="#04110d" stroke="#38bdf8" stroke-width="10" filter="url(#glow)"/>
+  <g transform="translate(300,245) rotate(-8)">
+    <rect x="-125" y="-76" width="250" height="152" rx="20" fill="url(#liteCard)" stroke="#bae6fd" stroke-width="5"/>
+    <text x="-55" y="18" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-weight="900" font-size="68">W</text>
+    <polygon points="55,-34 95,0 55,34 15,0" fill="#a7f3d0"/>
+    <text x="55" y="54" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-weight="900" font-size="22">LITE</text>
+  </g>
+  <polygon points="0,420 600,375 600,600 0,600" fill="#040b09" opacity="0.93"/>
+  <text x="300" y="492" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="52" font-style="italic">WEEKLY</text>
+  <text x="300" y="548" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-weight="900" font-size="46">লাইট</text>
+</svg>

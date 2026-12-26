@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#0c3a5f"/>
+      <stop offset="48%" stop-color="#091924"/>
+      <stop offset="100%" stop-color="#04080b"/>
+    </radialGradient>
+    <linearGradient id="crystal1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="crystal2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="255" r="190" fill="#38bdf8" fill-opacity="0.16" filter="url(#glow)"/>
+  <circle cx="300" cy="255" r="145" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="16 10"/>
+  <!-- Starlight Gems Cluster -->
+  <g transform="translate(300,265)" filter="url(#glow)">
+    <polygon points="-95,85 -130,-25 -65,-105 -25,45" fill="url(#crystal2)" opacity="0.92"/>
+    <polygon points="95,85 130,-25 65,-105 25,45" fill="url(#crystal2)" opacity="0.92"/>
+    <polygon points="0,-150 72,-20 0,130 -72,-20" fill="url(#crystal1)" stroke="#e0f2fe" stroke-width="3"/>
+    <polygon points="0,-150 72,-20 0,-20" fill="#ffffff" opacity="0.45"/>
+    <polygon points="0,130 72,-20 0,-20" fill="#0369a1" opacity="0.55"/>
+    <polygon points="0,-78 24,-20 0,38 -24,-20" fill="#fef08a" opacity="0.9"/>
+  </g>
+  <!-- Orbit sparks -->
+  <path d="M125 265 Q300 385 475 265" fill="none" stroke="#6ee7b7" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="170" cy="140" r="6" fill="#38bdf8"/>
+  <circle cx="430" cy="145" r="5" fill="#fef08a"/>
+  <text x="300" y="505" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="4">UID + ZONE ID</text>
+  <text x="300" y="544" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="38" letter-spacing="1">MLBB GEMS</text>
+</svg>
