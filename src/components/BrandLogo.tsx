@@ -13,10 +13,10 @@ export function BrandLogo({
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <img
-        src="/images/logo%20(1).png"
+        src="/images/logo.png"
         alt="Logo"
         style={{ height: `${size}px` }}
-        className="w-auto max-w-[160px] shrink-0 object-contain"
+        className="block w-auto max-w-[170px] shrink-0 object-contain"
       />
       {showText && subtitle && (
         <span className="flex flex-col leading-tight">

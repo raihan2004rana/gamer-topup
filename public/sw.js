@@ -1,10 +1,9 @@
-const CACHE_NAME = "gamer-topup-pwa-v1";
+const CACHE_NAME = "gamer-topup-pwa-v2";
 const STATIC_ASSETS = [
+  "/images/logo.png",
+  "/images/hero_banner.jpg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/images/hero-banner-1.jpg",
-  "/images/hero-banner-2.jpg",
-  "/images/hero-banner-3.jpg",
 ];
 
 self.addEventListener("install", (event) => {

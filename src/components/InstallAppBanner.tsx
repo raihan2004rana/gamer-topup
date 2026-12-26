@@ -90,7 +90,7 @@ export function InstallAppBanner() {
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-xs">
                 <img
-                  src="/images/logo%20(1).png"
+                  src="/images/logo.png"
                   alt={settings.siteName}
                   className="h-full w-full object-contain"
                 />
@@ -141,9 +141,9 @@ export function InstallAppBanner() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <img
-                  src="/images/logo%20(1).png"
+                  src="/images/logo.png"
                   alt={settings.siteName}
-                  className="h-9 w-9 rounded-xl border border-[#e2e8f0] bg-white object-contain p-0.5"
+                  className="h-9 w-auto max-w-[90px] rounded-xl border border-[#e2e8f0] bg-white object-contain px-1.5 py-1"
                 />
                 <h3 className="text-lg font-extrabold text-[#071c35]">
                   Install {settings.siteName}

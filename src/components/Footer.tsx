@@ -57,9 +57,9 @@ export function Footer() {
           <div className="flex items-center justify-between gap-2.5 rounded-[12px] border border-[#b3b3ff] bg-[#e6e6ff] px-3 py-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <img
-                src="/images/logo%20(1).png"
+                src="/images/logo.png"
                 alt={settings.siteName}
-                className="h-9 w-9 shrink-0 rounded-lg border border-white/80 bg-white object-contain p-0.5 shadow-xs"
+                className="h-9 w-auto max-w-[84px] shrink-0 rounded-lg border border-white/80 bg-white object-contain px-1.5 py-1 shadow-xs"
               />
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-extrabold text-[#071c35]">
